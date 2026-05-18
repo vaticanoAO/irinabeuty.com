@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "DM Sans", sans-serif;
+
+  --color-brand-bg: #fdf9f5;
+  --color-brand-text: #130907;
+  --color-brand-accent: #77574a;
+  --color-brand-divider: #E5DCD5;
+  --color-brand-clay: #D6C7C0;
+
+  --spacing-section: 160px;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-bg text-brand-text font-sans antialiased selection:bg-brand-accent selection:text-white;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  .container-custom {
+    @apply max-w-7xl mx-auto px-6 md:px-12 lg:px-20;
+  }
+
+  .btn-ghost {
+    @apply border border-brand-text px-8 py-3 uppercase tracking-[0.15em] text-[10px] font-medium transition-all duration-300 hover:bg-brand-text hover:text-white;
+  }
+
+  .divider {
+    @apply h-[1px] w-full bg-brand-divider;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fdf9f5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #E5DCD5;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #77574a;
+}
